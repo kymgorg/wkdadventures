@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "mmZzrFxgc5M=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\micha\\NextCloud\\Documents\\source\\repos\\wkdaventures_mirror\\wkdaventures_mirror.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\micha\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.24.2-preview.1\\microsoft.visualstudio.azure.containers.tools.targets.1.24.2-preview.1.nupkg.sha512"
+  ],
+  "logs": []
+}
