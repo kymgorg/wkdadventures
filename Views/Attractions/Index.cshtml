@@ -1,0 +1,68 @@
+@model IEnumerable<wkdaventures_mirror.Models.Attraction>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Wkd Adventures Attractions</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th data-bs-toggle="tooltip"
+                data-bs-placement="top"
+                title="The adventure park where this attraction is located">Adventure Park</th>
+            <th>
+                @Html.DisplayNameFor(model => model.AttractionName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Price)
+            </th>
+         <!--   <th>
+                @Html.DisplayNameFor(model => model.Park)
+            </th> -->
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+                <td data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title=@Html.DisplayFor(model => item.Park.Location)>
+                    @item.Park?.ParkName
+                </td>
+            <td>
+                @Html.DisplayFor(model => item.AttractionName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Price)
+            </td>
+         <!--   <td>
+                @Html.DisplayFor(model => item.Park)
+            </td> -->
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.AttractionID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.AttractionID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.AttractionID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+@section Scripts {
+    <script>
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+            new bootstrap.Tooltip(el);
+        });
+    </script>
+}

@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "wkdaventures_mirror/1.0.0": {
+        "runtime": {
+          "wkdaventures_mirror.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "wkdaventures_mirror/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
