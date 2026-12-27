@@ -1,1 +1,75 @@
-﻿.vs/
+﻿# ==========================
+# Visual Studio
+# ==========================
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ==========================
+# Build Output
+# ==========================
+bin/
+obj/
+Debug/
+Release/
+[Bb]uild/
+
+# ==========================
+# ASP.NET Core
+# ==========================
+#appsettings.Development.json
+appsettings.Local.json
+
+# ==========================
+# User Secrets
+# ==========================
+secrets.json
+
+# ==========================
+# NuGet
+# ==========================
+*.nupkg
+packages/
+.nuget/packages/
+
+# ==========================
+# Test Results
+# ==========================
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# ==========================
+# Logs
+# ==========================
+logs/
+*.log
+
+# ==========================
+# Temporary Files
+# ==========================
+*.tmp
+*.temp
+*.bak
+*.cache
+
+# ==========================
+# Operating System
+# ==========================
+.DS_Store
+Thumbs.db
+
+# ==========================
+# Environment Variables
+# ==========================
+.env
+.env.*
+!.env.example
+
+# ==========================
+# Publish Output
+# ==========================
+publish/

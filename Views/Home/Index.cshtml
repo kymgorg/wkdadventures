@@ -1,8 +1,57 @@
 ﻿@{
+    var userRole = ViewBag.UserRole as string;
+    var lookupError = TempData["LookupError"] as string;
     ViewData["Title"] = "Adventures Home Page";
 }
+
+@if (!string.IsNullOrEmpty(userRole))
+{
+    <div class="alert alert-success">
+        Signed in as <strong>@userRole</strong> (@ViewBag.UserEmail).
+    </div>
+}
+
 
 <div class="text-center">
     <h1 class="display-4">Welcome to the project</h1>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
 </div>
+
+<div class="modal fade" id="emailLookupModal" tabindex="-1" aria-hidden="true"
+     data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form asp-controller="Home" asp-action="LookupEmail" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <h5 class="modal-title">Welcome — Enter Your Email</h5>
+                </div>
+                <div class="modal-body">
+                    @if (!string.IsNullOrEmpty(lookupError))
+                    {
+                        <div class="text-danger mb-2">@lookupError</div>
+                    }
+                    <label for="lookupEmailInput" class="form-label">Email address</label>
+                    <input id="lookupEmailInput" name="email" type="email"
+                           class="form-control" placeholder="name@example.com" required />
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Continue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @if (string.IsNullOrEmpty(userRole))
+    {
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                const modalEl = document.getElementById("emailLookupModal");
+                const modal = new bootstrap.Modal(modalEl);
+                modal.show();
+            });
+        </script>
+    }
+}
