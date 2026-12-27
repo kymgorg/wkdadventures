@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("wkdaventures_mirror")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9f3ad6758a0694d07fcdf409d5b4418ecaf0206b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7425d7cc15f7a8f61ddf9d7715770f837a096e71")]
 [assembly: System.Reflection.AssemblyProductAttribute("wkdaventures_mirror")]
 [assembly: System.Reflection.AssemblyTitleAttribute("wkdaventures_mirror")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
