@@ -126,6 +126,7 @@ public class BookingsController : Controller
     // POST: BOOKINGS/Edit/5
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    //
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int? bookingid, [Bind("BookingID,CustomerID,AttractionId,ParkID,Status,BookingDate,CreatedAt,TotalPrice,Customer,Attraction")] Booking booking)

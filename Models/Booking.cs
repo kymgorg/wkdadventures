@@ -24,11 +24,13 @@ namespace wkdaventures_mirror.Models
         [MaxLength(20)]
         public String Status { get; set; } = "Pending";
 
-        [Column("booking_date", TypeName = "datetime")]    
+        [Column("booking_date", TypeName = "datetime")]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd@HH:mm}")]
         public DateTime BookingDate { get; set; }
 
         [Column("created_at", TypeName = "datetime")]
-        public DateTime CreatedAt { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
+
         [Column("total_price", TypeName = "decimal(10, 2)")]    
         public decimal TotalPrice { get; set; }
 

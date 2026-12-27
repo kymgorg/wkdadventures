@@ -25,7 +25,7 @@ namespace wkdaventures_mirror.Models
         public decimal Price { get; set; }
 
         [ForeignKey(nameof(ParkID))]
-        public virtual AdventurePark Park { get; set; } = null!;
+        public virtual AdventurePark? Park { get; set; }
 
     }
 }
