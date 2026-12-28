@@ -24,6 +24,18 @@ public class AttractionsController : Controller
             selectedPark);
     }
 
+    // GET: Attractions/Report
+    [HttpGet]
+    public async Task<IActionResult> Report()
+    {
+        var rows = await _context.AttractionParkSummaries
+            .OrderBy(r => r.ParkName)
+            .ThenBy(r => r.AttractionName)
+            .ToListAsync();
+
+        return View(rows);
+    }
+
 
     // GET: ATTRACTIONS
     public async Task<IActionResult> Index()    
