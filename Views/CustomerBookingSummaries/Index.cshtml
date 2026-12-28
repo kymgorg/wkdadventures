@@ -1,0 +1,50 @@
+﻿@model IEnumerable<wkdaventures_mirror.Models.CustomerBookingSummary>
+
+@{
+    ViewData["Title"] = "Booking Summaries";
+}
+
+<h1>Booking Summaries</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No bookings found.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Booking #</th>
+                <th>Customer</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Adventure Park</th>
+                <th>Location</th>
+                <th>Attraction</th>
+                <th>Booking Date</th>
+                <th>Status</th>
+                <th>Unit Price</th>
+                <th>Total Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.BookingID</td>
+                    <td>@item.FirstName @item.LastName</td>
+                    <td>@item.Email</td>
+                    <td>@item.Phone</td>
+                    <td>@item.ParkName</td>
+                    <td>@item.Location</td>
+                    <td>@item.AttractionName</td>
+                    <td>@item.BookingDate.ToString("dd/MM/yyyy")</td>
+                    <td>@item.Status</td>
+                    <td>@item.Price.ToString("C")</td>
+                    <td>@item.TotalPrice.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
