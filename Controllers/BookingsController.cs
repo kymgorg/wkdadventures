@@ -37,6 +37,8 @@ public class BookingsController : Controller
         }
 
         var booking = await _context.Bookings
+            .Include(a => a.Customer)
+            .Include(a => a.Attraction)
             .FirstOrDefaultAsync(m => m.BookingID == id);
         if (booking == null)
         {
@@ -129,12 +131,16 @@ public class BookingsController : Controller
     //
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? bookingid, [Bind("BookingID,CustomerID,AttractionId,ParkID,Status,BookingDate,CreatedAt,TotalPrice,Customer,Attraction")] Booking booking)
+    public async Task<IActionResult> Edit(int? bookingid, [Bind("BookingID,CustomerID,AttractionId,ParkID,Status,BookingDate,CreatedAt,TotalPrice")] Booking booking)
     {
         if (bookingid != booking.BookingID)
         {
             return NotFound();
         }
+
+        ModelState.Remove(nameof(Booking.CustomerID));
+        ModelState.Remove(nameof(Booking.Customer));
+        ModelState.Remove(nameof(Booking.Attraction));
 
         if (ModelState.IsValid)
         {
