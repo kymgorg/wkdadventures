@@ -16,9 +16,21 @@ public class WkdAdventuresContext(DbContextOptions<WkdAdventuresContext> options
 
     public DbSet<Administrator> Administrators { get; set; } = default!;
 
+    // Read-only SQL view
+    public DbSet<CustomerBookingSummary> CustomerBookingSummaries { get; set; } = default!;
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<CustomerBookingSummary>(entity =>
+            {
+                entity.HasNoKey();
+                entity.ToView("vw_CustomerBookings", "dbo");
+            });
     }
+
+
+  
 }
