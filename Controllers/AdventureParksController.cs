@@ -3,14 +3,18 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using wkdaventures_mirror.Data;
 using wkdaventures_mirror.Models;
-
+using wkdaventures_mirror.Services;
 public class AdventureParksController : Controller
 {
     private readonly WkdAdventuresContext _context;
+    private readonly UserContextService _userContext;
 
-    public AdventureParksController(WkdAdventuresContext context)
+    public AdventureParksController(
+      WkdAdventuresContext context,
+      UserContextService userContext)
     {
         _context = context;
+        _userContext = userContext;
     }
 
     // GET: ADVENTUREPARKS
@@ -131,15 +135,30 @@ public class AdventureParksController : Controller
     // POST: ADVENTUREPARKS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var adventurepark = await _context.AdventureParks.FindAsync(id);
-        if (adventurepark != null)
+        if (_userContext.CurrentRole != "Admin")
         {
-            _context.AdventureParks.Remove(adventurepark);
+            return RedirectToAction("Index", "Home");
         }
 
-        await _context.SaveChangesAsync();
+        var hasDependencies =
+            await _context.Attractions.AnyAsync(a => a.ParkID == id) ||
+            await _context.Bookings.AnyAsync(b => b.ParkID == id);
+
+        if (hasDependencies)
+        {
+            TempData["DeleteError"] = "Cannot delete this park because attractions or bookings are still linked to it.";
+            return RedirectToAction(nameof(Delete), new { id });
+        }
+
+        var park = await _context.AdventureParks.FindAsync(id);
+        if (park != null)
+        {
+            _context.AdventureParks.Remove(park);
+            await _context.SaveChangesAsync();
+        }
+
         return RedirectToAction(nameof(Index));
     }
 

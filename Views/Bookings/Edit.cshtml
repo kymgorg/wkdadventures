@@ -1,64 +1,86 @@
+@inject wkdaventures_mirror.Services.UserContextService UserContext
 @model wkdaventures_mirror.Models.Booking
 
 @{
     ViewData["Title"] = "Edit";
 }
 
-<h1>Edit</h1>
+@{
+    var userRole = UserContext.CurrentRole as string;
+    var email = UserContext.CurrentEmail as string;
+    if (userRole == "Admin")
+    {
 
-<h4>Booking</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="BookingID" />
-            <div class="form-group">
-                <label asp-for="CustomerID" class="control-label"></label>
-                <input asp-for="CustomerID" class="form-control" />
-                <span asp-validation-for="CustomerID" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="AttractionId" class="control-label"></label>
-                <input asp-for="AttractionId" class="form-control" />
-                <span asp-validation-for="AttractionId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ParkID" class="control-label"></label>
-                <input asp-for="ParkID" class="form-control" />
-                <span asp-validation-for="ParkID" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Status" class="control-label"></label>
-                <input asp-for="Status" class="form-control" />
-                <span asp-validation-for="Status" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="BookingDate" class="control-label"></label>
-                <input asp-for="BookingDate" class="form-control" />
-                <span asp-validation-for="BookingDate" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="CreatedAt" class="control-label"></label>
-                <input asp-for="CreatedAt" class="form-control" />
-                <span asp-validation-for="CreatedAt" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="TotalPrice" class="control-label"></label>
-                <input asp-for="TotalPrice" class="form-control" />
-                <span asp-validation-for="TotalPrice" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
-</div>
+        <h1>Edit</h1>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+        <h4>Booking</h4>
+        <hr />
+        <div class="row">
+            <div class="col-md-4">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="BookingID" />
+                    <div class="form-group">
+                        <label asp-for="CustomerID" class="control-label"></label>
+                        <input asp-for="CustomerID" class="form-control" />
+                        <span asp-validation-for="CustomerID" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="AttractionId" class="control-label"></label>
+                        <input asp-for="AttractionId" class="form-control" />
+                        <span asp-validation-for="AttractionId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="ParkID" class="control-label"></label>
+                        <input asp-for="ParkID" class="form-control" />
+                        <span asp-validation-for="ParkID" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Status" class="control-label"></label>
+                        <input asp-for="Status" class="form-control" />
+                        <span asp-validation-for="Status" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="BookingDate" class="control-label"></label>
+                        <input asp-for="BookingDate" class="form-control" />
+                        <span asp-validation-for="BookingDate" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreatedAt" class="control-label"></label>
+                        <input asp-for="CreatedAt" class="form-control" />
+                        <span asp-validation-for="CreatedAt" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="TotalPrice" class="control-label"></label>
+                        <input asp-for="TotalPrice" class="form-control" />
+                        <span asp-validation-for="TotalPrice" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="Save" class="btn btn-primary" />
+                    </div>
+                </form>
+            </div>
+        </div>
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+        <div>
+            <a asp-action="Index">Back to List</a>
+        </div>
+
+        @section Scripts {
+    @{
+                await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            }
 }
+
+    }
+    else
+    {
+        <h1>No Access</h1>
+        <p>
+            @email does not have Admin Access
+        </p>
+
+
+    }
+
+    }

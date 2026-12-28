@@ -19,12 +19,17 @@ namespace wkdaventures_mirror.Controllers
 
         // MG Dec 26 : Adding email lookup
         [HttpGet]
+
+        // MG ViewBag (push from controller): Works fine for a single page like Home/Index.cshtml,
+        // because only that one action needed to populate it. The catch is that ViewBag lasts for only that single request
         public IActionResult Index()
         {
             ViewBag.UserRole = HttpContext.Session.GetString("UserRole");
             ViewBag.UserEmail = HttpContext.Session.GetString("UserEmail");
             return View();
         }
+
+
 
         [HttpPost]
         [ValidateAntiForgeryToken]

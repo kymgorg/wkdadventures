@@ -1,84 +1,108 @@
-@model IEnumerable<wkdaventures_mirror.Models.Booking>
+@inject wkdaventures_mirror.Services.UserContextService UserContext
+@model IEnumerable<wkdaventures_mirror.Models.CustomerBookingSummary>
 
 @{
     ViewData["Title"] = "Index";
 }
 
-<h1>Index</h1>
-
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.CustomerID)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.AttractionId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ParkID)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Status)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.BookingDate)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.CreatedAt)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.TotalPrice)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Customer)
+@{
+    var userRole = UserContext.CurrentRole as string;
+    var email = UserContext.CurrentEmail as string;
+    if (userRole == "Admin")
+    {
+   
+        <h1>Index</h1>
+        <p>
+            <a asp-action="Create">Create New</a>
+        </p>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.BookingID)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FirstName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.LastName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ParkName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Status)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.BookingDate)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.CreatedAt)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.TotalPrice)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.AttractionName)
                 
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Attraction)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.CustomerID)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.AttractionId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.ParkID)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Status)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.BookingDate)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.CreatedAt)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.TotalPrice)
-            </td>
-            <td>
-                    @Html.DisplayFor(model => item.Customer.LastName),@Html.DisplayFor(model => item.Customer.FirstName)
-            </td>
-            <td>
-                    @Html.DisplayFor(model => item.Attraction.AttractionName), @Html.DisplayFor(model => item.Attraction.Park)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.BookingID">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.BookingID">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.BookingID">Delete</a>
-            </td>
-        </tr>
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.AttractionDescription)
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+        @foreach (var item in Model) {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(model => item.BookingID)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.FirstName)
+                    </td>
+                    <td>
+                       @Html.DisplayFor(model => item.LastName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.ParkName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.Status)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.BookingDate)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.CreatedAt)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.TotalPrice)
+                    </td>
+                    <td>
+                            @Html.DisplayFor(model => item.AttractionDescription)
+                    </td>
+
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.BookingID">Edit</a> |
+                        <a asp-action="Details" asp-route-id="@item.BookingID">Details</a> |
+                        <a asp-action="Delete" asp-route-id="@item.BookingID">Delete</a>
+                    </td>
+                </tr>
+        }
+            </tbody>
+        </table>
+
+        }
+        else
+    {
+        <h1>No Access</h1>
+        <p>
+            @email does not have Admin Access
+        </p>
+        
+    }
+
 }
-    </tbody>
-</table>
+
+

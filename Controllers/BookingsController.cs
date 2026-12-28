@@ -16,8 +16,38 @@ public class BookingsController : Controller
         _userContext = userContext;
     }
 
+
+
+    public async Task<IActionResult> Report()
+    {
+        var role = _userContext.CurrentRole;
+        var query = _context.CustomerBookingSummaries.AsQueryable();
+
+        if (role == "Admin")
+        {
+            // Admins see every booking across all customers
+        }
+        else if (role == "Customer" && _userContext.CurrentCustomerID is int customerId)
+        {
+            query = query.Where(b => b.CustomerID == customerId);
+        }
+        else
+        {
+            return RedirectToAction("Index", "Home");
+        }
+
+        var summaries = await query
+            .OrderByDescending(b => b.BookingDate)
+            .ThenByDescending(b => b.BookingID)
+            .ToListAsync();
+
+        return View(summaries);
+    }
+
     // GET: BOOKINGS
-    public async Task<IActionResult> Index()    
+    /* MG : replacing the table only with a view
+    /* 
+     * public async Task<IActionResult> Index()    
     {
         //return View(await _context.Bookings.ToListAsync());
 
@@ -27,6 +57,20 @@ public class BookingsController : Controller
             .ToListAsync();
             return View(bookings);
     }
+
+    */
+    // GET: BOOKINGS
+    [HttpGet]
+    public async Task<IActionResult> Index()
+    {
+        var rows = await _context.CustomerBookingSummaries
+            .OrderBy(r => r.BookingID)
+            .ThenBy(r => r.CustomerID)
+            .ToListAsync();
+
+        return View(rows);
+    }
+
 
     // GET: BOOKINGS/Details/5
     public async Task<IActionResult> Details(int? id)
@@ -52,7 +96,7 @@ public class BookingsController : Controller
     [HttpGet]
     public IActionResult Create()
     {
-        if (_userContext.CurrentCustomerID is null)
+        if (_userContext.CurrentCustomerID is null) 
         {
             return RedirectToAction("Index", "Home");
         }
@@ -112,6 +156,11 @@ public class BookingsController : Controller
     // GET: BOOKINGS/Edit/5
     public async Task<IActionResult> Edit(int? id)
     {
+        if (_userContext.CurrentRole != "Admin")
+        {
+            return RedirectToAction("Index", "Home");
+        }
+
         if (id == null)
         {
             return NotFound();
@@ -133,6 +182,12 @@ public class BookingsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int? bookingid, [Bind("BookingID,CustomerID,AttractionId,ParkID,Status,BookingDate,CreatedAt,TotalPrice")] Booking booking)
     {
+
+        if (_userContext.CurrentRole != "Admin")
+        {
+            return RedirectToAction("Index", "Home");
+        }
+
         if (bookingid != booking.BookingID)
         {
             return NotFound();
@@ -168,6 +223,12 @@ public class BookingsController : Controller
     // GET: BOOKINGS/Delete/5
     public async Task<IActionResult> Delete(int? id)
     {
+
+        if (_userContext.CurrentRole != "Admin")
+        {
+            return RedirectToAction("Index", "Home");
+        }
+
         if (id == null)
         {
             return NotFound();
@@ -188,6 +249,12 @@ public class BookingsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
+
+        if (_userContext.CurrentRole != "Admin")
+        {
+            return RedirectToAction("Index", "Home");
+        }
+
         var booking = await _context.Bookings.FindAsync(id);
         if (booking != null)
         {

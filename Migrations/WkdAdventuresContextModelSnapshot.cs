@@ -120,6 +120,44 @@ namespace wkdaventures_mirror.Migrations
                     b.ToTable("Attraction");
                 });
 
+            modelBuilder.Entity("wkdaventures_mirror.Models.AttractionParkSummary", b =>
+                {
+                    b.Property<string>("AttractionDescription")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("attraction_description");
+
+                    b.Property<int>("AttractionID")
+                        .HasColumnType("int")
+                        .HasColumnName("attraction_id");
+
+                    b.Property<string>("AttractionName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("attraction_name");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("location");
+
+                    b.Property<string>("ParkDescription")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("park_description");
+
+                    b.Property<string>("ParkName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("park_name");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(10, 2)")
+                        .HasColumnName("price");
+
+                    b.ToTable((string)null);
+
+                    b.ToView("vw_AttractionParks", "dbo");
+                });
+
             modelBuilder.Entity("wkdaventures_mirror.Models.Booking", b =>
                 {
                     b.Property<int>("BookingID")
@@ -164,6 +202,8 @@ namespace wkdaventures_mirror.Migrations
                     b.HasIndex("AttractionId");
 
                     b.HasIndex("CustomerID");
+
+                    b.HasIndex("ParkID");
 
                     b.ToTable("Booking");
                 });
@@ -213,50 +253,62 @@ namespace wkdaventures_mirror.Migrations
             modelBuilder.Entity("wkdaventures_mirror.Models.CustomerBookingSummary", b =>
                 {
                     b.Property<string>("AttractionDescription")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("description");
 
                     b.Property<int>("AttractionID")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("attraction_id");
 
                     b.Property<string>("AttractionName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("attraction_name");
 
                     b.Property<DateTime>("BookingDate")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("date")
+                        .HasColumnName("booking_date");
 
                     b.Property<int>("BookingID")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("booking_id");
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("datetime")
+                        .HasColumnName("created_at");
 
                     b.Property<int>("CustomerID")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("customer_id");
 
-                    b.Property<string>("CustomerName")
+                    b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("email");
 
                     b.Property<string>("FirstName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("first_name");
 
                     b.Property<string>("LastName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("last_name");
 
                     b.Property<string>("Location")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("OrderId")
-                        .HasColumnType("int");
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("location");
 
                     b.Property<string>("ParkName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("park_name");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("phone");
 
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(10, 2)")
@@ -264,23 +316,16 @@ namespace wkdaventures_mirror.Migrations
 
                     b.Property<string>("Status")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("status");
 
                     b.Property<decimal>("TotalPrice")
                         .HasColumnType("decimal(10, 2)")
                         .HasColumnName("total_price");
 
-                    b.Property<string>("email")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("phone")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.ToTable((string)null);
 
-                    b.ToView("vw_CustomerBookingSummary", "dbo");
+                    b.ToView("vw_CustomerBookings", "dbo");
                 });
 
             modelBuilder.Entity("wkdaventures_mirror.Models.HealthAndSafety", b =>
@@ -313,7 +358,7 @@ namespace wkdaventures_mirror.Migrations
                     b.HasOne("wkdaventures_mirror.Models.AdventurePark", "Park")
                         .WithMany()
                         .HasForeignKey("ParkID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Park");
@@ -324,13 +369,19 @@ namespace wkdaventures_mirror.Migrations
                     b.HasOne("wkdaventures_mirror.Models.Attraction", "Attraction")
                         .WithMany()
                         .HasForeignKey("AttractionId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("wkdaventures_mirror.Models.Customer", "Customer")
                         .WithMany()
                         .HasForeignKey("CustomerID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("wkdaventures_mirror.Models.AdventurePark", null)
+                        .WithMany()
+                        .HasForeignKey("ParkID")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Attraction");

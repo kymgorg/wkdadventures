@@ -1,0 +1,38 @@
+﻿@model IEnumerable<wkdaventures_mirror.Models.AttractionParkSummary>
+
+@{
+    ViewData["Title"] = "Attractions & Parks Report";
+}
+
+<h1>Attractions &amp; Parks Report</h1>
+
+<p>
+    <a asp-action="Index">Back to Attractions</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Adventure Park</th>
+            <th>Location</th>
+            <th>Park Description</th>
+            <th>Attraction</th>
+            <th>Attraction Description</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ParkName</td>
+                <td>@item.Location</td>
+                <td>@item.ParkDescription</td>
+                <td>@item.AttractionName</td>
+                <td>@item.AttractionDescription</td>
+                <td>@item.Price.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
