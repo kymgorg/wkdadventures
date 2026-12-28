@@ -4,14 +4,19 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using wkdaventures_mirror.Data;
 using wkdaventures_mirror.Models;
+using wkdaventures_mirror.Services;
 
 public class AttractionsController : Controller
 {
     private readonly WkdAdventuresContext _context;
+    private readonly UserContextService _userContext;
 
-    public AttractionsController(WkdAdventuresContext context)
+    public AttractionsController(
+      WkdAdventuresContext context,
+      UserContextService userContext)
     {
         _context = context;
+        _userContext = userContext;
     }
 
 
@@ -180,6 +185,7 @@ public class AttractionsController : Controller
     }
 
     // POST: ATTRACTIONS/Delete/5
+    /* 
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
@@ -193,6 +199,35 @@ public class AttractionsController : Controller
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
+    */
+
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int? id)
+    {
+        if (_userContext.CurrentRole != "Admin")
+        {
+            return RedirectToAction("Index", "Home");
+        }
+
+        var hasDependencies =
+            await _context.Bookings.AnyAsync(b => b.AttractionId == id);
+        if (hasDependencies)
+        {
+            TempData["DeleteError"] = "Cannot delete this attraction because bookings are still linked to it.";
+            return RedirectToAction(nameof(Delete), new { id });
+        }
+
+        var attraction = await _context.Attractions.FindAsync(id);
+        if (attraction != null)
+        {
+            _context.Attractions.Remove(attraction);
+            await _context.SaveChangesAsync();
+        }
+        return RedirectToAction(nameof(Index));
+    }
+
+
 
     private bool AttractionExists(int? attractionid)
     {

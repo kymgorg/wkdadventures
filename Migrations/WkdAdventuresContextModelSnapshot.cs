@@ -203,6 +203,8 @@ namespace wkdaventures_mirror.Migrations
 
                     b.HasIndex("CustomerID");
 
+                    b.HasIndex("ParkID");
+
                     b.ToTable("Booking");
                 });
 
@@ -356,7 +358,7 @@ namespace wkdaventures_mirror.Migrations
                     b.HasOne("wkdaventures_mirror.Models.AdventurePark", "Park")
                         .WithMany()
                         .HasForeignKey("ParkID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Park");
@@ -367,13 +369,19 @@ namespace wkdaventures_mirror.Migrations
                     b.HasOne("wkdaventures_mirror.Models.Attraction", "Attraction")
                         .WithMany()
                         .HasForeignKey("AttractionId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("wkdaventures_mirror.Models.Customer", "Customer")
                         .WithMany()
                         .HasForeignKey("CustomerID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("wkdaventures_mirror.Models.AdventurePark", null)
+                        .WithMany()
+                        .HasForeignKey("ParkID")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Attraction");

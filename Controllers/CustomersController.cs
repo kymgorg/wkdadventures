@@ -8,11 +8,16 @@ using wkdaventures_mirror.Services;
 public class CustomersController : Controller
 {
     private readonly WkdAdventuresContext _context;
+    private readonly UserContextService _userContext;
 
-    public CustomersController(WkdAdventuresContext context)
+    public CustomersController(
+      WkdAdventuresContext context,
+      UserContextService userContext)
     {
         _context = context;
+        _userContext = userContext;
     }
+
 
     // GET: CUSTOMERS
     public async Task<IActionResult> Index()    
@@ -140,6 +145,7 @@ public class CustomersController : Controller
     }
 
     // POST: CUSTOMERS/Delete/5
+    /*
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
@@ -151,6 +157,34 @@ public class CustomersController : Controller
         }
 
         await _context.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
+    }
+    */
+    // POST: CUSTOMERS/Delete/5
+
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int? id)
+    {
+        if (_userContext.CurrentRole != "Admin")
+        {
+            return RedirectToAction("Index", "Home");
+        }
+
+        var hasDependencies =
+            await _context.Bookings.AnyAsync(b => b.CustomerID == id);
+        if (hasDependencies)
+        {
+            TempData["DeleteError"] = "Cannot delete this customer because bookings are still linked to it.";
+            return RedirectToAction(nameof(Delete), new { id });
+        }
+
+        var customer = await _context.Customers.FindAsync(id);
+        if (customer != null)
+        {
+            _context.Customers.Remove(customer);
+            await _context.SaveChangesAsync();
+        }
         return RedirectToAction(nameof(Index));
     }
 
