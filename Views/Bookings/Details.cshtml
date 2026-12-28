@@ -14,7 +14,7 @@
             Customer Name
         </dt>
         <dd class="col-sm-10">
-            @Model.Customer?.FirstName
+            @Model.Customer?.FirstName @Model.Customer?.LastName
 
         </dl>
 
@@ -72,14 +72,14 @@
             @Html.DisplayNameFor(model => model.Customer)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Customer)
+    @Html.DisplayFor(model => model.Customer.LastName),@Html.DisplayFor(model => model.Customer.FirstName)
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Attraction)
+            @Html.DisplayNameFor(model => model.Attraction.AttractionName)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Attraction)
+            @Html.DisplayFor(model => model.Attraction.AttractionName)
         </dd>
     </dl>
 </div>
