@@ -16,9 +16,15 @@ public class WkdAdventuresContext(DbContextOptions<WkdAdventuresContext> options
 
     public DbSet<Administrator> Administrators { get; set; } = default!;
 
+
+
     // Read-only SQL views
     public DbSet<CustomerBookingSummary> CustomerBookingSummaries { get; set; } = default!;
     public DbSet<AttractionParkSummary> AttractionParkSummaries { get; set; } = default!;
+
+    //MG DEc 26 - logging to Audit table  - removed subsequently in favor of this.
+    //public DbSet<AdminAuditLog> AdminAuditLogs { get; set; } = default!;
+    public DbSet<AppLog> AppLogs => Set<AppLog>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -52,7 +58,15 @@ public class WkdAdventuresContext(DbContextOptions<WkdAdventuresContext> options
             .HasForeignKey(b => b.CustomerID)
             .OnDelete(DeleteBehavior.Restrict);
 
+        //read only table for displaying AppLog
+        // also not exclude from Migrations. 
+        modelBuilder.Entity<AppLog>(entity =>
+        {
+            entity.ToTable("AppLogs", "dbo", t => t.ExcludeFromMigrations());
+            entity.HasKey(e => e.Id);
+        });
 
+        //Read only views
 
         modelBuilder.Entity<CustomerBookingSummary>(entity =>
             {

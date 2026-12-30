@@ -1,13 +1,42 @@
 using Microsoft.EntityFrameworkCore;
+using Serilog;
+using Serilog.Events;
+using wkdadventures_mirror.Data;
 using wkdaventures_mirror.Data;
 using wkdaventures_mirror.Services;
 //new start
 var builder = WebApplication.CreateBuilder(args);
 
-
 var connectionString = builder.Configuration.GetConnectionString("wkdaventures_mirrorContext") ?? throw new InvalidOperationException("Connection string 'wkdaventures_mirrorContext' not found.");
 
-builder.Services.AddDbContext<WkdAdventuresContext>(options => options.UseSqlServer(connectionString));
+//MG DDev 26 Adding logging
+// this is using Serilog. You are restricted to fixed severity levels. "AUDIT" is found in the SourceContext 
+
+Serilog.Debugging.SelfLog.Enable(msg => Console.Error.WriteLine($"[Serilog SelfLog] {msg}"));
+
+builder.Host.UseSerilog((context, services, loggerConfiguration) =>
+    loggerConfiguration
+        .ReadFrom.Configuration(context.Configuration)
+        .ReadFrom.Services(services));
+
+//For SQL command logging  
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<SaveSqlAuditInterceptor>();
+
+builder.Services.AddDbContext<WkdAdventuresContext>((serviceProvider, options) =>
+{
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("wkdaventures_mirrorContext"));
+
+    options.AddInterceptors(
+        serviceProvider.GetRequiredService<SaveSqlAuditInterceptor>());
+});
+
+
+
+// MG Debug :  Duplicate - remove this. 
+// builder.Services.AddDbContext<WkdAdventuresContext>(options => options.UseSqlServer(connectionString));
 
 // Add services to the container.
 //MG 26 Dec : Enable session services and add the middleware before MapControllerRoute.
@@ -34,6 +63,15 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
+
+app.UseSerilogRequestLogging(options =>
+{
+    options.GetLevel = (httpContext, elapsed, ex) =>
+        ex != null || httpContext.Response.StatusCode >= StatusCodes.Status400BadRequest
+            ? LogEventLevel.Warning
+            : LogEventLevel.Debug;
+});
 
 app.UseHttpsRedirection();
 app.UseRouting();

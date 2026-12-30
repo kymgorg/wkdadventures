@@ -11,12 +11,24 @@ public class AttractionsController : Controller
     private readonly WkdAdventuresContext _context;
     private readonly UserContextService _userContext;
 
+    //MG 26 - adding logging
+    private readonly ILogger<AttractionsController> _logger;
+
+
+
+    //Create special AUDIT category
+    private readonly ILogger _auditLogger;
+
     public AttractionsController(
       WkdAdventuresContext context,
-      UserContextService userContext)
+      UserContextService userContext,
+      ILogger<AttractionsController> logger,
+       ILoggerFactory loggerFactory)
     {
         _context = context;
+        _logger = logger;
         _userContext = userContext;
+        _auditLogger = loggerFactory.CreateLogger("Audit");
     }
 
 
@@ -136,8 +148,17 @@ public class AttractionsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int? id, [Bind("AttractionID,ParkID,AttractionName,Description,Price")] Attraction attraction)
     {
+        
+
+       var adminEmail = _userContext.CurrentEmail ?? "unknown";
+        
+
         if (id != attraction.AttractionID)
         {
+            _logger.LogWarning(
+            "Edit failed: route ID {RouteId} did not match AttractionID {AttractionId}.",
+            id,
+            attraction.AttractionID);
             return NotFound();
         }
 
@@ -147,20 +168,40 @@ public class AttractionsController : Controller
             {
                 _context.Update(attraction);
                 await _context.SaveChangesAsync();
+
+                _auditLogger.LogInformation(
+                "Updated Attraction {AttractionId} ({AttractionName}) in park {ParkId} by {admin_email} .",
+                attraction.AttractionID,
+                attraction.AttractionName,
+                attraction.ParkID,
+                adminEmail);
+
             }
-            catch (DbUpdateConcurrencyException)
+            catch (DbUpdateConcurrencyException ex)
             {
                 if (!_context.Attractions.Any(e => e.AttractionID == attraction.AttractionID))
                 {
+                    _logger.LogWarning(
+                        ex,
+                        "Concurrency error: attraction {AttractionId} no longer exists.",
+                        attraction.AttractionID);
                     return NotFound();
                 }
                 else
                 {
+                    _logger.LogError(
+                    ex,
+                    "Concurrency conflict while updating attraction {AttractionId}.",
+                    attraction.AttractionID);
                     throw;
                 }
             }
             return RedirectToAction(nameof(Index));
         }
+        _logger.LogWarning(
+            "Edit validation failed for attraction {AttractionId}. ModelState errors: {ErrorCount}.",
+            attraction.AttractionID,
+            ModelState.ErrorCount);
         PopulateParksDropDown(attraction.ParkID);
         return View(attraction);
     }

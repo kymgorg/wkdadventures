@@ -1,0 +1,52 @@
+@model IEnumerable<AppLog>
+
+@{
+    String strTitle = "Audit Events";
+    ViewData["Title"] = strTitle;
+}
+
+<h1>@strTitle</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Message)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Level)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TimeStamp)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SourceContext)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Exception)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Message)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Level)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.TimeStamp)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.SourceContext)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Exception)
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

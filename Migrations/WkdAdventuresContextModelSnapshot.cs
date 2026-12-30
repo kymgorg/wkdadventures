@@ -51,7 +51,7 @@ namespace wkdaventures_mirror.Migrations
 
                     b.HasKey("AdminID");
 
-                    b.ToTable("Administrator");
+                    b.ToTable("Administrator", (string)null);
                 });
 
             modelBuilder.Entity("wkdaventures_mirror.Models.AdventurePark", b =>
@@ -82,7 +82,7 @@ namespace wkdaventures_mirror.Migrations
 
                     b.HasKey("ParkID");
 
-                    b.ToTable("AdventurePark");
+                    b.ToTable("AdventurePark", (string)null);
                 });
 
             modelBuilder.Entity("wkdaventures_mirror.Models.Attraction", b =>
@@ -117,7 +117,7 @@ namespace wkdaventures_mirror.Migrations
 
                     b.HasIndex("ParkID");
 
-                    b.ToTable("Attraction");
+                    b.ToTable("Attraction", (string)null);
                 });
 
             modelBuilder.Entity("wkdaventures_mirror.Models.AttractionParkSummary", b =>
@@ -209,7 +209,7 @@ namespace wkdaventures_mirror.Migrations
 
                     b.HasIndex("ParkID");
 
-                    b.ToTable("Booking");
+                    b.ToTable("Booking", (string)null);
                 });
 
             modelBuilder.Entity("wkdaventures_mirror.Models.Customer", b =>
@@ -251,7 +251,7 @@ namespace wkdaventures_mirror.Migrations
 
                     b.HasKey("CustomerID");
 
-                    b.ToTable("Customer");
+                    b.ToTable("Customer", (string)null);
                 });
 
             modelBuilder.Entity("wkdaventures_mirror.Models.CustomerBookingSummary", b =>
@@ -354,7 +354,7 @@ namespace wkdaventures_mirror.Migrations
 
                     b.HasIndex("AttractionID");
 
-                    b.ToTable("HealthAndSafety");
+                    b.ToTable("HealthAndSafety", (string)null);
                 });
 
             modelBuilder.Entity("wkdaventures_mirror.Models.Attraction", b =>
