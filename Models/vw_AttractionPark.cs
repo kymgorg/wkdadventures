@@ -16,6 +16,9 @@ public class AttractionParkSummary
     [Column("price", TypeName = "decimal(10, 2)")]
     public decimal Price { get; set; }
 
+    [Column("park_id")]
+    public int ParkID { get; set; }
+
     [Column("park_name")]
     public string ParkName { get; set; } = string.Empty;
 

@@ -144,6 +144,10 @@ namespace wkdaventures_mirror.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("park_description");
 
+                    b.Property<int>("ParkID")
+                        .HasColumnType("int")
+                        .HasColumnName("park_id");
+
                     b.Property<string>("ParkName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
